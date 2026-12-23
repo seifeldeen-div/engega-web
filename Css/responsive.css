@@ -35,9 +35,16 @@ body[class] .green-section, body[class] .green-sec { padding-block: 48px; }
 body[class]:not(.home) > header { padding-block: 18px; }
 
 /* خلفيات تغطي القسم كاملًا دون تشويه */
-body[class].home header, body[class] .value, body[class] .green-sec, body[class].pricing .third {
+body[class] .value, body[class] .green-sec, body[class].pricing .third {
     background-size: cover;
     background-position: center;
+}
+/* هيرو الهوم: الخلفية مثبتة من الأعلى حتى لا تُقصّ رأس الرجل في الصورة
+   (cover/center كانت تعرض شريطًا من منتصف الصورة: مقعد/دراجة بلا رأس) */
+body[class].home header {
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
 }
 /* طبقات التعتيم (::before) تتبع ارتفاع القسم الفعلي */
 body[class].home header::before { height: 100% !important; }
@@ -105,6 +112,24 @@ body[class] .other-services .container .parts .part { width: auto; }
 body[class] .logo-section .container { flex-wrap: wrap; gap: 24px; padding-block: 8px; }
 body[class] .logo-section .container img { width: 150px; }
 body[class] .green-section .container { flex-wrap: wrap; gap: 20px; }
+
+/* ---------- هيرو الهوم على الديسكتوب: استعادة الشكل الأصلي قبل التعديل ----------
+   الأصلي في home.css: ارتفاع 85vh، صورة الخلفية بحجمها الطبيعي (1920px)
+   مثبتة أعلى-يسار دون background-size، حاوية نص 50%، سطر العنوان الفرعي
+   line-height:4em، وزر بعرض 20% من الحاوية. طبقة التجاوب كانت قصّت
+   الارتفاع عند 760px وحوّلت الخلفية إلى cover/center فتغيّر قصّ الصورة. */
+@media (min-width: 1025px) {
+    body[class].home header {
+        min-height: 85vh;
+        padding-block: 48px;
+        /* الحجم الطبيعي للصورة كما كان، ويتمدد فقط على الشاشات الأعرض منها */
+        background-size: max(100%, 1920px) auto;
+        background-position: left top;
+    }
+    body[class].home header .container { width: min(50%, 960px) !important; }
+    body[class].home header .container h2 { line-height: 4em; }
+    body[class].home header .container a { width: 20%; min-width: 190px; padding: 20px; }
+}
 
 /* ---------- باقي الصفحات: أحجام مرنة ---------- */
 body[class] .family .container p { width: min(680px, 100%); }
