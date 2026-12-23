@@ -1,0 +1,898 @@
+/* universal */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans';
+    /* font-family: monospace; */
+}
+
+:root {
+    --main-color: #4caf50;
+    --second-color: rgba(0 0 0 / 0.5);
+}
+
+/* start nav  */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: 8vh;
+    background-color: white;
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+}
+
+nav .container .logo img {
+    width: 57%;
+}
+
+nav .container ul {
+    margin: 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+nav .container ul li {
+    margin: 0px 10px;
+}
+
+nav .container ul li a {
+    font-size: 18px;
+    /* font-family: monospace; */
+    text-decoration: none;
+    padding: 10px;
+    color: rgba(0 0 0 / 0.5);
+}
+
+nav .container ul li a:focus {
+    color: var(--main-color);
+}
+
+nav .container ul li a:hover {
+    color: #4caf50;
+}
+
+/* nesting buttons  */
+
+nav .container ul li .btn-contact,
+.home header .container a,
+.secrete .container .text a,
+.value .container a,
+.green-section .container a {
+    padding: 10px 30px;
+    background-color: #4caf50;
+    color: white;
+    outline: none;
+    border: 1px solid;
+    border-radius: 5px;
+    text-decoration: none;
+    border-color: var(--main-color);
+    transition: 0.3s ease;
+}
+
+nav .container ul li .btn-contact:hover,
+.home header .container a:hover {
+    color: var(--main-color);
+    background-color: white;
+}
+
+/* end nav */
+
+/* start hesder  */
+
+.home header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 85vh;
+    background-image: url(../img/home.img/header.jpg);
+}
+
+.home header::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 85vh;
+    background-color: rgba(0 0 0 / 0.6);
+}
+
+.home header .container {
+    text-align: center;
+    width: 50%;
+    height: 40%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    z-index: 1;
+    /* background-color: red; */
+}
+
+.home header .container h2 {
+    line-height: 4em;
+    font-size: 20px;
+    font-family: monospace;
+}
+
+.home header .container p {
+    font-size: 50px;
+    line-height: 1.3em;
+    font-family: math;
+}
+
+.home header .container a {
+    text-decoration: none;
+    margin-top: 15px;
+    display: block;
+    width: 20%;
+    padding: 20px;
+}
+
+
+.home header .container a:hover {
+    letter-spacing: 1.5px;
+}
+
+/* end header  */
+
+/* strat hesder-part sec  */
+
+.header-part-sec {
+    width: 100%;
+    height: 25vh;
+    /* background-color: green; */
+}
+
+.header-part-sec .container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 70%;
+    margin: 0 auto;
+    height: 100%;
+    /* background-color: red; */
+}
+
+.header-part-sec .container .part {
+    display: flex;
+    padding: 30px;
+}
+
+
+.header-part-sec .container .part i {
+    font-size: 30px;
+    margin-right: 10px;
+    color: var(--main-color);
+}
+
+.header-part-sec .container .part .text h3 {
+    font-family: monospace;
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #303030;
+}
+
+
+.header-part-sec .container .part .text p {
+    line-height: 1.5rem;
+    font-size: 16px;
+    color: #888;
+    width: 70%;
+}
+
+/* end hesder-part sec  */
+
+/* start services section  */
+
+.services {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+    background-color: #f8f8f8;
+}
+
+.services .container {
+    padding: 20px;
+    width: 80%;
+    margin: auto;
+    height: 100%;
+    background-color: #f8f8f8;
+}
+
+.services .container h2,
+.other-services .container h2 {
+    opacity: 0.1;
+    text-align: center;
+    font-size: 70px;
+    font-family: "Work Sans";
+    font-weight: 800;
+    color: rgb(0 0 0 / 0.5);
+}
+
+
+.services .container .para,
+.other-services .container p {
+    text-align: center;
+    font-size: 18px;
+    color: #888;
+    margin-top: -22px;
+    letter-spacing: -1.1px;
+    font-weight: 500;
+}
+
+
+.services .container .boxs {
+    width: 100%;
+    padding: 5px;
+    margin: 80px 0;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+
+.services .container .boxs .box {
+    background-color: white;
+    border-radius: 5px;
+    width: 25%;
+    height: 450px;
+    overflow: hidden;
+}
+
+.services .container .boxs .box:hover {
+    cursor: pointer;
+}
+
+.services .container .boxs .box:hover img {
+    transform: scale(1.2);
+}
+
+
+.services .container .boxs .box:hover a {
+    color: var(--main-color);
+    margin-right: 18px;
+}
+
+
+.services .container .boxs .box h3 {
+    margin: 10px 10px;
+    padding: 5px 0;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+
+.services .container .boxs .box img {
+    width: 100%;
+    transition: 0.5s ease;
+
+}
+
+.services .container .boxs .box .img {
+    width: 100%;
+    overflow: hidden;
+}
+
+.services .container .boxs .box p {
+    width: 90%;
+    color: var(--second-color);
+    color: #888;
+    font-size: 16px;
+    margin: 15px 10px;
+    line-height: 1.5em;
+}
+
+.services .container .boxs .box a {
+    text-decoration: none;
+    color: #666;
+    margin: 0 10px;
+    transition: 0.5s ease;
+}
+
+/* end services section  */
+
+/* start secrete section  */
+
+.secrete {
+    width: 100%;
+    height: 60vh;
+    /* background-color: green; */
+}
+
+.secrete .container {
+    width: 74%;
+    margin: 0 auto;
+    padding: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* background-color: red; */
+}
+
+
+.secrete .container .text {
+    width: 45%;
+}
+
+
+.secrete .container .text h2 {
+    font-size: 30px;
+    margin: 20px 0;
+    font-weight: 400;
+    color: #303030;
+}
+
+
+.secrete .container .text p {
+    width: 85%;
+    font-size: 15px;
+    font-weight: 400;
+    margin-top: 30px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    color: #686868;
+}
+
+
+.secrete .container .text span {
+    display: block;
+    margin: 20px 0;
+    color: #686868;
+}
+
+
+.secrete .container .text span i {
+    color: var(--main-color);
+}
+
+
+.secrete .container .text .f1stSpan {
+    margin-top: 40px;
+}
+
+.secrete .container .text a {
+    outline: none;
+    border: none;
+    font-size: 14px;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 25px;
+    transition: 0.5s ease;
+}
+
+.secrete .container .text a:hover {
+    background-color: #333;
+}
+
+.secrete .container .img {
+    width: 45%;
+}
+
+.secrete .container img {
+    width: 80%;
+}
+
+/* end secrete section  */
+
+/* start comment section */
+
+.comment {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60vh;
+    background-color: #f8f8f8;
+}
+
+.comment .container {
+    width: 84%;
+    margin: 0 auto;
+    padding: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f8f8f8;
+}
+
+.comment .container i {
+    font-size: 40px;
+    color: var(--main-color);
+    height: 4rem;
+}
+
+.comment .container .boxs {
+    width: 100%;
+    margin-top: 35px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.comment .container .boxs .box {
+    width: 25%;
+}
+
+.comment .container .boxs .box .para1 {
+    position: relative;
+    font-size: 16px;
+    color: #686868;
+    background-color: white;
+    padding: 20px;
+    line-height: 1.5;
+    border-radius: 5px;
+}
+
+.comment .container .boxs .box .para1::before {
+    content: "";
+    position: absolute;
+    border-width: 15px;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+    bottom: -28px;
+    left: 10px;
+}
+
+.comment .container .boxs .box .para2 {
+    font-size: 15px;
+    color: #686868;
+    margin: 20px 0 10px;
+    padding: 0 20px;
+}
+
+.comment .container .boxs .box .para3 {
+    font-size: 1em;
+    color: #686868;
+    padding: 0 20px;
+}
+
+.comment .container .arrows {
+    padding: 30px 0;
+    margin-top: 20px;
+}
+
+.comment .container .arrows span {
+    content: "";
+    position: relative;
+    border: 1px solid;
+    border-color: #00000033;
+    border-radius: 100%;
+    padding: 4px 14px;
+    margin: 0 5px;
+    transition: 0.5s ease;
+}
+
+.comment .container .arrows span:hover {
+    background-color: var(--main-color);
+    outline: none;
+}
+
+
+.comment .container .arrows span:hover i {
+    color: white;
+}
+
+
+
+.comment .container .arrows i {
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    font-size: 17px;
+    color: #00000033;
+}
+
+/* end comment section */
+
+/* start additonal section */
+
+.addition {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 30vh;
+    /* background-color: green; */
+}
+
+.addition .container {
+    width: 75%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    /* background-color: red; */
+}
+
+.addition .container .part {
+    width: 10%;
+    text-align: center;
+}
+
+
+.addition .container .part i {
+    color: var(--main-color);
+    font-size: 34px;
+}
+
+.addition .container .part .para1 {
+    font-size: 52px;
+    color: #000000bf;
+    margin: 20px 0;
+
+}
+
+.addition .container .part .para2 {
+    font-size: 20px;
+    color: #0000008c;
+}
+
+/* end additonal section */
+
+/* srart value section  */
+.value {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    background-image: url(../img/home.img/additional\ value.jpg);
+}
+
+.value::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 0.5);
+}
+
+.value .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    width: 75%;
+    height: 100%;
+    margin: 0 auto;
+    /* background-color: #aaaaaa; */
+}
+
+.value .container h2,
+.value .container p,
+.value .container a {
+    z-index: 1;
+}
+
+
+
+
+.value .container h2 {
+    color: #fff;
+    font-size: 32px;
+}
+
+.value .container a {
+    padding: 15px 25px;
+    margin: 10px 0;
+}
+
+
+.value .container p {
+    line-height: 2;
+    width: 52%;
+    font-size: 1.15em;
+    color: #ffffffeb;
+    margin: 40px auto;
+}
+
+/* end value section  */
+
+/* start other services section  */
+
+.other-services {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 70vh;
+    /* background-color: green; */
+}
+
+.other-services .container {
+    padding: 40px;
+    width: 75%;
+    margin: 0 auto;
+    /* height: 100%; */
+}
+
+.other-services .container .parts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    justify-content: center;
+    gap: 40px;
+    margin: 70px 0;
+}
+
+.other-services .container .parts .part {
+    width: 85%;
+    /* background-color: yellow; */
+}
+
+
+.other-services .container .parts .part h3 {
+    padding: 20px;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #303030;
+    font-weight: 400;
+}
+
+.other-services .container .parts .part p {
+    font-size: 15px;
+    font-weight: 400;
+    color: #686868;
+    text-align: start;
+    padding: 0 20px;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 20vh;
+    background-color: #f8f8f8;
+}
+
+.logo-section .container {
+    width: 75%;
+    margin: 0 auto;
+    height: 100%;
+    background-color: #f8f8f8;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.logo-section .container img {
+    width: 13%;
+    opacity: 0.5;
+    transition: 0.5s ease;
+}
+
+
+.logo-section .container img:hover {
+    opacity: 1;
+}
+
+/* end other services section  */
+
+/* start green section  */
+
+.green-section {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 20vh;
+    background-color: var(--main-color);
+}
+
+
+.green-section .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 70%;
+    margin: 0 auto;
+    height: 100%;
+}
+
+.green-section .container .text h2 {
+    font-size: 36px;
+    color: white;
+    margin: 20px 0;
+    font-weight: 400;
+}
+
+.green-section .container .text p {
+    font-size: 20px;
+    color: #ffffffd1;
+}
+
+
+.green-section .container a {
+    background-color: #fff;
+    text-decoration: none;
+    color: #303030;
+    padding: 20px 25px;
+}
+
+
+.green-section .container a:hover {
+    background-color: #303030;
+    color: white;
+}
+
+/* end green section  */
+
+
+/* satrt footer  */
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 30vh;
+    /* background-color: #1f2021; */
+    background-color: #1f2021;
+}
+
+footer .container {
+    padding: 50px;
+    width: 75%;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    background-color: #1f2021;
+}
+
+
+footer .container .about-info,
+footer .container .houres-info,
+footer .container .pages-info,
+footer .container .contact-info {
+    width: 25%;
+}
+
+
+footer .container .about-info h2,
+footer .container .houres-info h2,
+footer .container .pages-info h2,
+footer .container .contact-info h2 {
+    display: inline-block;
+    font-size: 17px;
+    color: #fff;
+}
+
+footer .container .about-info p {
+    font-size: 14px;
+    color: #58606b;
+    width: 240px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+footer .container .houres-info p {
+    font-size: 14px;
+    color: #58606b;
+    margin: 20px 0;
+}
+
+footer .container .houres-info .f1st-para {
+    margin: 20px 0 0;
+}
+
+footer .container .houres-info+p {
+    margin: 20px;
+}
+
+footer .container .pages-info a {
+    display: block;
+    width: fit-content;
+    color: #58606b;
+    margin: 20px 0;
+}
+
+footer .container .pages-info a:hover {
+    color: var(--main-color);
+    cursor: pointer;
+}
+
+footer .container .pages-info .f1st-a {
+    margin: 20px 0 0;
+}
+
+footer .container .contact-info .container-info {
+    margin: 20px 0 0;
+}
+
+footer .container .contact-info .container-info p {
+    display: block;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #58606b;
+    line-height: 2;
+}
+
+footer .container .contact-info .container-info a {
+    display: block;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #58606b;
+    line-height: 2;
+
+    /* color: var(--main-color); */
+    &:hover {
+        color: var(--main-color);
+    }
+}
+
+footer .container .contact-info .container-info i {
+    padding-right: 15px;
+}
+
+footer .parent {
+    width: 100%;
+    background-color: #151515;
+    padding: 5px 0;
+}
+
+footer .copy-right {
+    width: 72%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #151515;
+}
+
+
+footer .copy-right p {
+    font-size: 13px;
+    color: #58606b;
+    padding: 20px;
+}
+
+footer .copy-right i {
+    font-size: 14px;
+    border: 1px solid;
+    border-color: var(--main-color);
+    border-radius: 100%;
+    padding: 10px 24px 8px 11px;
+    margin: 0 10px;
+    color: var(--main-color);
+    transition: 0.5s ease;
+}
+
+
+footer .copy-right i:hover {
+    background-color: var(--main-color);
+    color: #151515;
+    cursor: pointer;
+}
+
+/* end footer  */
