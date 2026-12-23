@@ -1,0 +1,238 @@
+/* ============================================================
+   responsive.css — طبقة إصلاح الأبعاد والتجاوب (تُحمَّل أخيرة)
+   لا تغيّر الهوية أو الألوان أو المحتوى؛ تصلح فقط:
+   - حاويات مرنة بدل نسب ثابتة ضيقة/واسعة
+   - إلغاء الارتفاعات الثابتة vh التي تقصّ المحتوى
+   - صور وiframe مرنة، منع السكرول الأفقي
+   - تكديس الأعمدة والشبكات على التابلت والموبايل
+   - قائمة هامبرجر للموبايل
+   ============================================================ */
+
+/* ---------- أساسيات لكل المقاسات ---------- */
+html, body[class] { overflow-x: clip; }
+img, iframe, video { max-width: 100%; }
+img { height: auto; }
+iframe { width: 100%; }
+
+/* حاوية موحّدة مرنة بدل 65%–84% الثابتة في كل صفحة */
+body[class] .container {
+    width: min(1140px, calc(100% - 40px)) !important;
+    margin-inline: auto;
+}
+body[class] footer .copy-right { width: min(1140px, calc(100% - 40px)) !important; }
+
+/* إلغاء ارتفاعات vh الثابتة التي كانت تقصّ المحتوى أو تترك فراغات */
+body[class] section, body[class] header, body[class] footer, body[class] nav { height: auto !important; }
+body[class] .header-part-sec, body[class] .services, body[class] .secrete, body[class] .comment,
+body[class] .addition, body[class] .value, body[class] .other-services, body[class] .logo-section,
+body[class] .family, body[class] .team, body[class] .values,
+body[class].services .first, body[class].services .second,
+body[class].pricing .first, body[class].pricing .second, body[class].pricing .third,
+body[class].news .main, body[class].contact section.contact {
+    padding-block: 64px;
+}
+body[class] .green-section, body[class] .green-sec { padding-block: 48px; }
+body[class]:not(.home) > header { padding-block: 18px; }
+
+/* خلفيات تغطي القسم كاملًا دون تشويه */
+body[class].home header, body[class] .value, body[class] .green-sec, body[class].pricing .third {
+    background-size: cover;
+    background-position: center;
+}
+/* طبقات التعتيم (::before) تتبع ارتفاع القسم الفعلي */
+body[class].home header::before { height: 100% !important; }
+body[class] .value .container, body[class] .green-sec .container,
+body[class].pricing .third .container, body[class].home header .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- النافبار ---------- */
+body[class] nav .container {
+    position: relative;
+    padding: 12px 0 !important;
+    gap: 16px;
+}
+body[class] nav .logo { flex: 0 0 auto; }
+body[class] nav .logo img { width: 150px; display: block; }
+body[class] nav .container ul { flex-wrap: wrap; align-items: center; }
+body[class] nav .container ul li a { white-space: nowrap; }
+.nav-toggle {
+    display: none;
+    margin-inline-start: auto;
+    width: 44px; height: 44px;
+    border: 1px solid rgba(0,0,0,.18);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    padding: 10px;
+}
+.nav-toggle span {
+    display: block; height: 2px; margin: 5px 0;
+    background: #303030; border-radius: 2px;
+    transition: transform .25s ease, opacity .25s ease;
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- الهوم: أحجام مرنة ---------- */
+body[class].home header { min-height: min(85vh, 760px); padding-block: 72px; display: flex; align-items: center; }
+body[class].home header .container { width: min(820px, calc(100% - 40px)) !important; height: auto !important; }
+body[class].home header .container h2 { line-height: 1.6; }
+body[class].home header .container p { font-size: clamp(30px, 5.2vw, 50px); }
+body[class].home header .container a { width: auto; padding: 16px 36px; }
+body[class] .services .container h2, body[class] .other-services .container h2 {
+    font-size: clamp(36px, 6vw, 70px);
+    overflow-wrap: break-word;
+}
+body[class] .services .container .boxs, body[class] .comment .container .boxs { flex-wrap: wrap; gap: 24px; }
+body[class] .services .container .boxs .box { height: auto !important; flex: 1 1 260px; max-width: 360px; padding-bottom: 22px; }
+body[class] .comment .container .boxs .box { flex: 1 1 260px; max-width: 360px; width: auto; }
+body[class] .header-part-sec .container { flex-wrap: wrap; gap: 8px; }
+body[class] .header-part-sec .container .part { flex: 1 1 280px; padding: 18px; }
+body[class] .header-part-sec .container .part .text p { width: auto; }
+body[class] .secrete .container, body[class] .comment .container { padding: 0 !important; }
+body[class] .secrete .container { gap: 32px; flex-wrap: wrap; }
+body[class] .secrete .container .text, body[class] .secrete .container .img { flex: 1 1 320px; width: auto; }
+body[class] .secrete .container .text p { width: auto; }
+body[class] .secrete .container img { width: 100%; border-radius: 5px; }
+body[class] .addition .container { flex-wrap: wrap; gap: 28px; }
+body[class] .addition .container .part { flex: 1 1 160px; width: auto; }
+body[class] .value .container p { width: min(680px, 100%); text-align: center; }
+body[class] .other-services .container { padding: 0 !important; }
+body[class] .other-services .container .parts .part { width: auto; }
+body[class] .logo-section .container { flex-wrap: wrap; gap: 24px; padding-block: 8px; }
+body[class] .logo-section .container img { width: 150px; }
+body[class] .green-section .container { flex-wrap: wrap; gap: 20px; }
+
+/* ---------- باقي الصفحات: أحجام مرنة ---------- */
+body[class] .family .container p { width: min(680px, 100%); }
+body[class] .family .container .img { width: 100%; text-align: center; }
+body[class] .team .container .boxs { flex-wrap: wrap; gap: 24px; margin: 0; padding: 0; justify-content: center; }
+body[class] .team .container .boxs .box { flex: 1 1 280px; max-width: 360px; margin: 0; }
+body[class].services .first .container .img-content { flex-wrap: wrap; gap: 28px; margin-top: 0; }
+body[class].services .first .container .img-content .img { flex: 1 1 320px; }
+body[class].services .first .container .img-content .img img { width: 100%; }
+body[class].services .first .container .img-content .text { flex: 1 1 320px; padding-left: 0; }
+body[class].services .second .container { flex-wrap: wrap; gap: 32px; padding: 0 !important; }
+body[class].services .second .container .img { flex: 1 1 320px; width: auto; }
+body[class].services .second .container .text { flex: 1 1 320px; margin-left: 0; }
+body[class].services .second .container .text p { width: auto; }
+body[class].pricing .first .container p { width: min(680px, 100%); }
+body[class].pricing .second .container .boxs, body[class].pricing .third .container .boxs {
+    flex-wrap: wrap; gap: 24px; width: 100%; height: auto; padding: 0; justify-content: center;
+}
+body[class].pricing .box { flex: 1 1 260px; max-width: 340px; height: auto !important; margin: 0 !important; padding-bottom: 8px; }
+body[class].news .main .container { gap: 32px; height: auto !important; }
+body[class].news .main .img-text img { width: min(300px, 100%); flex: 0 1 300px; }
+body[class].news .main .img-text .text p { width: auto; }
+body[class].contact section.contact .container { gap: 32px; }
+body[class].contact .map .container { width: 100% !important; }
+body[class].contact .map .iframe { height: clamp(300px, 55vw, 450px) !important; }
+body[class].contact .map iframe { height: 100%; display: block; }
+
+/* ---------- الفوتر ---------- */
+body[class] footer .container { flex-wrap: wrap; gap: 32px; padding: 48px 0 !important; height: auto !important; }
+body[class] footer .container .about-info, footer .container .houres-info,
+body[class] footer .container .pages-info, footer .container .contact-info {
+    flex: 1 1 200px; width: auto;
+}
+body[class] footer .container .about-info p { width: auto; max-width: 300px; }
+body[class] footer .copy-right { flex-wrap: wrap; gap: 12px; padding-block: 8px; }
+body[class] footer .copy-right .icons { display: flex; flex-wrap: wrap; }
+
+/* ---------- تابلت ---------- */
+@media (max-width: 1024px) {
+    body[class] .other-services .container .parts,
+    body[class] .values .container .boxs,
+    body[class].services .first .container .items {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+    }
+    body[class].news .main .container { grid-template-columns: 1fr; }
+    body[class].contact section.contact .container { grid-template-columns: 1fr; }
+}
+
+/* ---------- موبايل كبير / تابلت صغير: الهامبرجر ---------- */
+@media (max-width: 900px) {
+    .nav-toggle { display: block; }
+    body[class] nav .container { flex-wrap: wrap; }
+    body[class] nav .container ul {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: #fff;
+        padding: 12px 8px 18px;
+        box-shadow: 0 18px 30px rgba(0,0,0,.14);
+        border-top: 1px solid rgba(0,0,0,.08);
+        z-index: 99;
+    }
+    body[class] nav .container ul.open { display: flex; }
+    body[class] nav .container ul li { margin: 0; }
+    body[class] nav .container ul li a { display: block; padding: 13px 14px; font-size: 17px; }
+    body[class] nav .container ul li .btn-contact { text-align: center; margin-top: 8px; }
+}
+
+/* ---------- موبايل ---------- */
+@media (max-width: 768px) {
+    body[class] .container { width: calc(100% - 32px) !important; }
+    body[class] section, body[class] .header-part-sec, body[class] .services, body[class] .secrete,
+    body[class] .comment, body[class] .addition, body[class] .value, body[class] .other-services,
+    body[class] .family, body[class] .team, body[class] .values,
+    body[class].services .first, body[class].services .second,
+    body[class].pricing .first, body[class].pricing .second, body[class].pricing .third,
+    body[class].news .main, body[class].contact section.contact { padding-block: 44px; }
+    body[class] .green-section, body[class] .green-sec { padding-block: 40px; }
+
+    body[class].home header { min-height: 0; padding-block: 64px; }
+    body[class] .header-part-sec .container .part { flex-basis: 100%; padding: 12px 4px; }
+    body[class] .services .container .boxs .box,
+    body[class] .comment .container .boxs .box,
+    body[class] .team .container .boxs .box,
+    body[class].pricing .box { flex-basis: 100%; max-width: 460px; }
+    body[class] .services .container .boxs { margin: 40px 0 0; }
+    body[class] .secrete .container .text, body[class] .secrete .container .img { flex-basis: 100%; }
+    body[class] .addition .container .part { flex-basis: calc(50% - 14px); }
+    body[class] .addition .container .part .para1 { font-size: 40px; }
+    body[class] .other-services .container .parts { margin: 40px 0 0; gap: 24px; }
+    body[class] .logo-section .container img { width: 120px; }
+    body[class] .green-section .container { flex-direction: column; text-align: center; justify-content: center; }
+    body[class] .green-section .container .text h2, body[class] .green-sec .container h2 { font-size: 28px; }
+
+    body[class]:not(.home) > header .container { flex-wrap: wrap; gap: 6px 16px; }
+    body[class] .family .container p { font-size: 17px; line-height: 1.8; }
+    body[class] .team .container h2, body[class] .values .container h2,
+    body[class].pricing .first .container h2, body[class].pricing .second .container h2,
+    body[class].pricing .third .container h2 { font-size: 28px; }
+    body[class].services .first .container .items { padding: 0; }
+    body[class].pricing .box:hover { transform: none; }
+    body[class].news .main .img-text { flex-direction: column; padding: 20px 0; }
+    body[class].news .main .img-text img { width: 100%; max-width: 460px; padding-right: 0; margin-bottom: 18px; }
+    body[class].news .main .col-2 form input { width: 100%; }
+    body[class].contact .col-1 form .name-btn, body[class].contact .col-1 form .email-btn,
+    body[class].contact .col-1 form .sub-btn, body[class].contact .col-1 form textarea {
+        width: 100%; margin-inline: 0;
+    }
+    body[class].contact .col-1 form .email-btn { margin-top: 16px; }
+    body[class].contact .col-1 h2, body[class].contact .col-2 h2 { padding-inline: 0; }
+    body[class].contact .col-2 h2 + p, body[class].contact .col-2 p + p, body[class].contact .col-2 div { padding-left: 0; }
+
+    footer .container .about-info, footer .container .houres-info,
+    footer .container .pages-info, footer .container .contact-info { flex-basis: calc(50% - 16px); }
+    footer .copy-right { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 560px) {
+    body[class] .other-services .container .parts,
+    body[class] .values .container .boxs,
+    body[class].services .first .container .items { grid-template-columns: 1fr; }
+    body[class] nav .logo img { width: 122px; }
+    body[class] .logo-section .container img { width: calc(50% - 12px); max-width: 150px; }
+    footer .container .about-info, footer .container .houres-info,
+    footer .container .pages-info, footer .container .contact-info { flex-basis: 100%; }
+    footer .copy-right i { margin: 0 4px; }
+    body[class] .services .container .para, body[class] .other-services .container p { margin-top: 0; }
+}

@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="Css/news.css">
     <!-- font awesome library -->
     <link rel="stylesheet" href="Css/all.min.css">
+    <!-- responsive fixes (loaded last) -->
+    <link rel="stylesheet" href="Css/responsive.css">
     <!-- web icon tab  -->
     <link rel="icon" href="img/home.img/tab icon .png">
     <!-- google fonts  -->
@@ -32,7 +34,10 @@
             <div class="logo">
                 <img src="img/home.img/logo-dark.png" alt="logo-dark-page">
             </div>
-            <ul>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+                <span></span><span></span><span></span>
+            </button>
+            <ul id="main-nav">
                 <li><a href="home.htm">Home</a></li>
                 <li><a href="about.htm">About</a></li>
                 <li><a href="services.htm">Services</a></li>
@@ -176,7 +181,7 @@
                 <div class="pages-info">
                     <h2>Pages</h2>
                     <a class="f1st-a" href="about.htm"><i class="fa-solid fa-angle-right"></i>About</a>
-                    <a href="servicees.htm"><i class="fa-solid fa-angle-right"></i>Services</a>
+                    <a href="services.htm"><i class="fa-solid fa-angle-right"></i>Services</a>
                     <a href="news.htm"><i class="fa-solid fa-angle-right"></i>News</a>
                     <a href="contact.htm"><i class="fa-solid fa-angle-right"></i>Contact</a>
                 </div>
@@ -205,6 +210,22 @@
         <!-- end footer  -->
     </main>
     <!-- end main -->
+    <script>
+        (function () {
+            var toggle = document.querySelector('.nav-toggle');
+            var menu = document.getElementById('main-nav');
+            if (!toggle || !menu) return;
+            function close() { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
+            toggle.addEventListener('click', function () {
+                var open = menu.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(open));
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            });
+            menu.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            window.addEventListener('resize', function () { if (window.innerWidth > 900) close(); });
+        })();
+    </script>
 </body>
 
 </html>
